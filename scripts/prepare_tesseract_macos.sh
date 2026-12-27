@@ -136,8 +136,12 @@ for binary in "$DEST/tesseract" "$DEST"/lib/*.dylib; do
   codesign --force --sign - "$binary" >/dev/null 2>&1 || true
 done
 
-if otool -L "$DEST/tesseract" "$DEST"/lib/*.dylib 2>/dev/null | grep -E '(/opt/homebrew|/usr/local|/Users/|/private/|@@HOMEBREW)' >/dev/null; then
-  echo "ERRORE: restano dipendenze assolute esterne al bundle. Verifica manualmente con otool -L." >&2
+# Le righe di intestazione di otool -L terminano con ":" e contengono il
+# percorso assoluto del file analizzato: vanno escluse dal controllo.
+UNRESOLVED="$(otool -L "$DEST/tesseract" "$DEST"/lib/*.dylib 2>/dev/null | grep -v ':$' | grep -E '(/opt/homebrew|/usr/local|/Users/|/private/|@@HOMEBREW)' || true)"
+if [[ -n "$UNRESOLVED" ]]; then
+  echo "ERRORE: restano dipendenze assolute esterne al bundle:" >&2
+  echo "$UNRESOLVED" >&2
   exit 1
 fi
 
