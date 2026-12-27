@@ -21,9 +21,19 @@ Ogni job installa Tesseract 5, prepara i modelli OCR, esegue i test, costruisce
 creato un tag `v*`, un terzo job pubblica i DMG in una **GitHub Release**, cioè
 un link di download stabile e pubblico.
 
-> **Stato:** il workflow è stato controllato staticamente (YAML e actionlint),
-> ma non è ancora stato eseguito su GitHub. La prima esecuzione va controllata:
-> se un passaggio fallisce, i log del job indicano cosa correggere.
+> **Stato:** il workflow è stato eseguito con successo il 27 dicembre 2026
+> (run `52159142942`): job `macOS arm64` in 1m53s, `macOS x86_64` in 5m56s,
+> `GitHub Release` in 28s. Entrambi i job hanno superato i 96 test e caricato
+> i rispettivi DMG nella Release `v1.0.0`.
+>
+> Nota: Tesseract viene installato con **micromamba/conda-forge**, non con
+> Homebrew. Homebrew non fornisce più bottiglie precompilate per macOS Intel
+> (2026) e la compilazione da sorgente superava il tempo del job. L'action
+> `setup-micromamba` fornisce pacchetti binari per entrambe le architetture.
+>
+> Il repository `fabrizioghisolfo-bot/medical-ocr` esiste già: per aggiornarlo
+> basta `git add`, `git commit` e `git push`; il comando `gh repo create` è
+> necessario solo la prima volta.
 
 ---
 
@@ -108,7 +118,7 @@ gh repo create medical-ocr --public --source=. --remote=origin --push
 Al termine viene creato:
 
 ```text
-https://github.com/UTENTE/medical-ocr
+https://github.com/fabrizioghisolfo-bot/medical-ocr
 ```
 
 Se il repository esiste già e devi solo caricare il workflow:
@@ -133,7 +143,7 @@ Se `git` segnala che la cartella non è un repository, esegui prima
 1. Apri nel browser:
 
    ```text
-   https://github.com/UTENTE/medical-ocr/actions
+   https://github.com/fabrizioghisolfo-bot/medical-ocr/actions
    ```
 
 2. Nella colonna sinistra fai clic su **Build macOS**.
@@ -154,7 +164,7 @@ Se `git` segnala che la cartella non è un repository, esegui prima
 |---|---|
 | Checkout | Scarica il repository sul runner |
 | Python 3.13 | Installa Python e la cache pip |
-| Homebrew | Installa Tesseract 5 |
+| micromamba / conda-forge | Installa Tesseract 5 (pacchetti binari arm64 e x86_64) |
 | Dipendenze | `pip install -r requirements-dev.txt` |
 | Tesseract | `scripts/prepare_tesseract_macos.sh` prepara eseguibile, dylib e modelli `ita`/`eng`/`osd` |
 | Test | `python -m pytest -q` |
@@ -210,21 +220,22 @@ git push origin v1.0.0
 Attendi la fine dei tre job nella pagina **Actions**. Poi apri:
 
 ```text
-https://github.com/UTENTE/medical-ocr/releases/tag/v1.0.0
+https://github.com/fabrizioghisolfo-bot/medical-ocr/releases/tag/v1.0.0
 ```
 
 I link diretti ai file saranno:
 
 ```text
-https://github.com/UTENTE/medical-ocr/releases/download/v1.0.0/MedicalOCR-1.0.0-arm64.dmg
-https://github.com/UTENTE/medical-ocr/releases/download/v1.0.0/MedicalOCR-1.0.0-x86_64.dmg
-https://github.com/UTENTE/medical-ocr/releases/download/v1.0.0/SHA256SUMS-arm64.txt
-https://github.com/UTENTE/medical-ocr/releases/download/v1.0.0/SHA256SUMS-x86_64.txt
+https://github.com/fabrizioghisolfo-bot/medical-ocr/releases/download/v1.0.0/MedicalOCR-1.0.0-arm64.dmg
+https://github.com/fabrizioghisolfo-bot/medical-ocr/releases/download/v1.0.0/MedicalOCR-1.0.0-x86_64.dmg
+https://github.com/fabrizioghisolfo-bot/medical-ocr/releases/download/v1.0.0/SHA256SUMS-arm64.txt
+https://github.com/fabrizioghisolfo-bot/medical-ocr/releases/download/v1.0.0/SHA256SUMS-x86_64.txt
 ```
 
-Sostituisci `UTENTE` con il tuo nome utente GitHub. Se il repository è
-pubblico, questi link sono scaricabili da chiunque senza login. Se è privato,
-richiedono un account autorizzato.
+Questi link sono nel repository pubblico `fabrizioghisolfo-bot/medical-ocr` e
+sono scaricabili senza login. Se copi il progetto in un altro account,
+sostituisci `fabrizioghisolfo-bot` con il nuovo nome utente. Se il repository è
+privato, i link richiedono un account autorizzato.
 
 Il workflow aggiorna la Release anche se il tag viene riutilizzato: se la
 Release esiste già, i file vengono ricaricati con `--clobber`.
@@ -265,7 +276,7 @@ configurati in questo workflow.
 2. Fai clic sul job rosso (`macOS arm64` o `macOS x86_64`).
 3. Apri il passaggio rosso e copia le ultime righe del log.
 4. I punti più probabili alla prima esecuzione sono:
-   - disponibilità di Tesseract/Homebrew sul runner;
+   - installazione di Tesseract con micromamba;
    - `scripts/prepare_tesseract_macos.sh` (rilocazione dylib o download modelli);
    - test GUI offscreen su macOS;
    - creazione del DMG con `hdiutil`.
@@ -312,4 +323,3 @@ Per distribuire senza avvisi Gatekeeper servono:
 Non inserire mai certificati, password o chiavi API nel repository: vanno
 salvati in **Settings → Secrets and variables → Actions**. Questa parte non è
 configurata nel workflow attuale.
-

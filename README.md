@@ -15,7 +15,7 @@ telemetria, nessuna connessione a Internet durante l'uso.
 | Ambito | Stato |
 |---|---|
 | **Windows 10 Pro** (macchina di sviluppo) | Implementata, testata, eseguibili e installer `.exe` costruiti e verificati |
-| **macOS 15+** `.app` / `.dmg` | Stesso sorgente; spec e script di build predisposti. **Build non eseguita né testata** (nessun Mac disponibile). Disponibilità delle wheel verificate per macOS 15 arm64 / Python 3.13 |
+| **macOS 15+** `.app` / `.dmg` | DMG **arm64** e **x86_64** costruiti con GitHub Actions, 96 test superati su entrambi i runner e Release `v1.0.0` pubblicata. Collaudo manuale su un Mac fisico non eseguito |
 | **PDF sanitari reali** | Non ancora forniti. Precisione misurata solo su referti **sintetici**; strumento di benchmark pronto per i PDF reali |
 | **Offline / privacy** | Bundle con Tesseract e modelli `ita`/`eng`/`osd`; test statico che vieta import di librerie di rete o telemetria |
 
@@ -238,28 +238,25 @@ Lo script costruisce `dist\MedicalOCR` (eseguibili + dipendenze) e
 
 ### macOS
 
-La build macOS **non è ancora stata prodotta né testata**. Per installare
-Medical OCR su Mac:
+La build macOS è stata prodotta con GitHub Actions (run `52159142942`, 27
+dicembre 2026) e pubblicata nella Release **v1.0.0**. Entrambi i job, Apple
+Silicon e Intel, hanno superato i 96 test e caricato il rispettivo DMG. Non è
+stato eseguito un collaudo manuale su un Mac fisico.
 
-- guida passo passo (installazione del DMG quando disponibile e build dai
-  sorgenti): [docs/INSTALLAZIONE_MAC.md](docs/INSTALLAZIONE_MAC.md);
-- guida per creare il DMG con GitHub Actions, anche senza un Mac:
+| Mac | Download diretto |
+|---|---|
+| Apple Silicon (arm64) | https://github.com/fabrizioghisolfo-bot/medical-ocr/releases/download/v1.0.0/MedicalOCR-1.0.0-arm64.dmg |
+| Intel (x86_64) | https://github.com/fabrizioghisolfo-bot/medical-ocr/releases/download/v1.0.0/MedicalOCR-1.0.0-x86_64.dmg |
+
+Release completa: https://github.com/fabrizioghisolfo-bot/medical-ocr/releases/tag/v1.0.0
+
+- Installazione passo passo su Mac:
+  [docs/INSTALLAZIONE_MAC.md](docs/INSTALLAZIONE_MAC.md);
+- Workflow GitHub Actions e sua esecuzione:
   [docs/GITHUB_ACTIONS_MAC.md](docs/GITHUB_ACTIONS_MAC.md);
 - pacchetto sorgente scaricabile: `dist/MedicalOCR-Sorgente-1.0.0.zip`;
 - procedura tecnica, firma e notarizzazione:
   [docs/MACOS_BUILD.md](docs/MACOS_BUILD.md).
-
-Procedura di build predisposta, **non eseguita né testata**:
-
-```bash
-brew install tesseract
-bash scripts/prepare_tesseract_macos.sh
-bash scripts/build_macos.sh
-```
-
-Lo script produce `dist/MedicalOCR.app` e `dist/MedicalOCR-1.0.0.dmg`, con
-Tesseract e modelli inclusi. Istruzioni, firma/notarizzazione e collaudo:
-[docs/MACOS_BUILD.md](docs/MACOS_BUILD.md).
 
 ## Limiti noti
 
@@ -273,7 +270,9 @@ Tesseract e modelli inclusi. Istruzioni, firma/notarizzazione e collaudo:
   visibili nel PDF e trascrivibili nella scheda dedicata.
 - I PDF protetti da password non sono supportati.
 - Non è un dispositivo medico e non fornisce interpretazioni cliniche.
-- La build macOS non è stata eseguita in questa sede.
+- I DMG macOS sono stati costruiti e testati automaticamente con GitHub Actions,
+  ma non sono firmati/notarizzati e non sono stati collaudati manualmente su un
+  Mac fisico.
 - L'installer e gli eseguibili Windows non sono firmati con certificato di
   code signing.
 - PyMuPDF è AGPL-3.0 (o licenza commerciale): per distribuire l'app a terzi

@@ -1,10 +1,10 @@
 # Build macOS (.app / .dmg)
 
-> **Stato: procedura predisposta, non eseguita né testata.**
-> Lo sviluppo e i test di questa consegna sono stati eseguiti su Windows 10 Pro.
-> Non essendo disponibile un Mac, i comandi seguenti non sono stati eseguiti e
-> la build macOS non è stata verificata. La build va eseguita e collaudata su
-> macOS prima di considerarla distributibile.
+> **Stato: procedura eseguita con successo tramite GitHub Actions il 27
+> dicembre 2026** sui runner `macos-15` (arm64) e `macos-15-intel` (x86_64):
+> 96 test superati su entrambi, `.app` e `.dmg` prodotti e pubblicati nella
+> Release `v1.0.0`. Non è stato eseguito un collaudo manuale su un Mac fisico;
+> firma Developer ID e notarizzazione non sono configurate.
 
 L'applicazione usa lo stesso codice sorgente della versione Windows
 (`src/medical_ocr`), lo stesso spec PyInstaller
@@ -12,8 +12,9 @@ L'applicazione usa lo stesso codice sorgente della versione Windows
 
 Per costruire il DMG **senza un Mac** è disponibile il workflow
 `.github/workflows/build-macos.yml` per GitHub Actions, descritto in
-[GITHUB_ACTIONS_MAC.md](GITHUB_ACTIONS_MAC.md). Anche il workflow non è stato
-eseguito in questa consegna.
+[GITHUB_ACTIONS_MAC.md](GITHUB_ACTIONS_MAC.md). Il workflow usa
+micromamba/conda-forge per Tesseract, perché Homebrew non fornisce più
+bottiglie precompilate per macOS Intel.
 
 ## 1. Requisiti
 
@@ -21,11 +22,12 @@ eseguito in questa consegna.
   macchina di build). I pin correnti richiedono questo minimo: OpenCV 5.1
   fornisce wheel `macosx_15_0` e PySide6 6.12 wheel `macosx_14_0_universal2`.
 - Xcode Command Line Tools: `xcode-select --install`.
-- Homebrew.
+- Homebrew (per Python) oppure Python 3.13 installato diversamente.
 - Python 3.12 o 3.13 (in questa consegna la versione Windows testata è Python
-  3.15.3). Con Python 3.13 e macOS 15 arm64 è stata verificata la disponibilità
-  delle wheel PyPI dei pin correnti; la build macOS non è stata eseguita.
-- Tesseract 5: `brew install tesseract`.
+  3.15.3). La build macOS è stata eseguita con Python 3.13.
+- Tesseract 5: sul runner CI viene installato con micromamba/conda-forge. In
+  locale su Apple Silicon funziona `brew install tesseract`; su Intel usare
+  micromamba/conda-forge e `TESSERACT_BIN=/percorso/bin/tesseract`.
 - Inno Setup non serve su macOS.
 
 ## 2. Preparazione dell'ambiente

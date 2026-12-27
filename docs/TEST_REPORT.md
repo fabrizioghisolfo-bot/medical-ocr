@@ -180,13 +180,16 @@ Non sono stati eseguiti: firma Authenticode, test SmartScreen su un altro PC,
 test di disinstallazione, test con Excel aperto durante un salvataggio,
 test su percorsi con spazi/accenti o su unità di rete.
 
-## 5. Compatibilità macOS verificata solo per le dipendenze
+## 5. Build macOS con GitHub Actions
 
-Non essendo disponibile un Mac, **non è stata eseguita** alcuna build macOS e
-non sono stati creati `.app`/`.dmg`.
+Non essendo disponibile un Mac fisico, la build è stata eseguita con GitHub
+Actions sul repository pubblico
+`https://github.com/fabrizioghisolfo-bot/medical-ocr`.
 
-Sono state verificate con `pip download --only-binary=:all: --no-deps` le
-disponibilità delle wheel PyPI dei pin correnti:
+### 5.1 Dipendenze e minimo macOS
+
+Disponibilità delle wheel PyPI verificata con
+`pip download --only-binary=:all: --no-deps`:
 
 - macOS 15 arm64, Python 3.13: PySide6-Essentials 6.12.1
   (`macosx_14_0_universal2`), PyMuPDF 1.28.2, openpyxl 3.1.5,
@@ -196,25 +199,52 @@ disponibilità delle wheel PyPI dei pin correnti:
   `macosx_14_0_x86_64`.
 
 Conseguenza: il minimo dichiarato per macOS è **macOS 15 Sequoia** (OpenCV 5.1
-richiede 15.0; PySide6 6.12 richiede 14.0). La procedura
-`docs/MACOS_BUILD.md` e gli script `scripts/prepare_tesseract_macos.sh` /
-`scripts/build_macos.sh` sono predisposti ma **non testati**.
+richiede 15.0; PySide6 6.12 richiede 14.0).
 
-### 5.1 Workflow GitHub Actions per macOS
+### 5.2 Workflow ed esito
 
-È stato aggiunto `.github/workflows/build-macos.yml` con due job di build
-(`macos-15` per arm64 e `macos-15-intel` per x86_64) e un job di Release su tag
-`v*`. Il workflow:
+File: `.github/workflows/build-macos.yml`.
 
-- installa Tesseract 5 con Homebrew e le dipendenze Python;
-- prepara Tesseract/modelli con lo script macOS;
-- esegue i test, costruisce `.app`/`.dmg`, rinomina i DMG per architettura,
-  calcola gli SHA-256 e carica gli artifact;
-- su tag, pubblica i DMG in una GitHub Release.
+- Job `macOS arm64` su `macos-15`: **successo in 1m53s**.
+- Job `macOS x86_64` su `macos-15-intel`: **successo in 5m56s**.
+- Job `GitHub Release`: **successo in 28s**.
+- Run: `52159142942`, tag `v1.0.0`.
+- Test eseguiti su entrambi i runner: **96 passed** (5 warning non bloccanti
+  su macOS); build `.app`/`.dmg` completata su entrambi.
 
-Validazione eseguita **senza eseguire il workflow**: YAML valido e
-`actionlint 1.7.12` senza errori. La prima esecuzione reale su GitHub e il
-collaudo dei DMG risultanti restano da fare.
+Il workflow installa Tesseract 5 con **micromamba/conda-forge**, prepara
+eseguibile, dylib e modelli con `scripts/prepare_tesseract_macos.sh`, esegue i
+test, costruisce `.app`/`.dmg`, rinomina i DMG per architettura, calcola gli
+SHA-256, carica gli artifact e pubblica la Release.
+
+Nota: i primi tentativi con `brew install tesseract` sono stati annullati.
+Homebrew non fornisce più bottiglie precompilate per macOS Intel (2026) e la
+compilazione da sorgente superava il tempo del job. Il passaggio a
+micromamba/conda-forge ha risolto il problema per entrambe le architetture.
+
+### 5.3 DMG pubblicati
+
+| File | Dimensione | SHA-256 |
+|---|---|---|
+| `MedicalOCR-1.0.0-arm64.dmg` | 157.405.600 byte | `b9723beebcfa4e1c46e14b633fd184069dc7b022e3ef530ec0f18569c2bcfe81` |
+| `MedicalOCR-1.0.0-x86_64.dmg` | 187.312.686 byte | `91c82d2acac2c16cd07edd44914fce0c8426f7f5e7c3165afac2f9cea372c94b` |
+
+Release:
+`https://github.com/fabrizioghisolfo-bot/medical-ocr/releases/tag/v1.0.0`.
+I link diretti agli asset sono stati verificati con richiesta HTTP anonima
+(codice 200).
+
+I DMG sono firmati **ad-hoc**, non notarizzati. Non sono stati eseguiti:
+installazione e apertura su un Mac fisico, superamento manuale di Gatekeeper,
+accesso all'interfaccia su display macOS reale, firma Developer ID e
+notarizzazione. I test GUI offscreen e la build sono invece stati eseguiti sui
+runner macOS.
+
+### 5.4 Verifiche non eseguite su Mac
+
+- Collaudo manuale del DMG su Mac Apple Silicon e Intel.
+- Firma Developer ID, hardened runtime, notarizzazione e stapling.
+- Test con i PDF sanitari reali (non ancora forniti).
 
 ## 6. Privacy e offline
 
@@ -241,9 +271,10 @@ collaudo dei DMG risultanti restano da fare.
   completo con mouse/tastiera su desktop fisico.
 - Installer Windows: costruito; installazione/disinstallazione complete non
   verificate nell'ambiente di automazione (vedi §4.3).
-- Firma digitale, SmartScreen, notarizzazione: non eseguite.
-- macOS: build, `.app`, `.dmg`, Tesseract rilocato, firma e notarizzazione non
-  eseguiti.
+- Firma Authenticode e test SmartScreen su Windows: non eseguiti.
+- macOS: build, `.app`, `.dmg`, Tesseract rilocato e test automatici completati
+  via GitHub Actions; collaudo manuale del DMG su un Mac fisico, firma
+  Developer ID e notarizzazione non eseguiti.
 - Prestazioni: non è stato eseguito uno stress test con centinaia di PDF o
   archivio con decine di migliaia di righe; il salvataggio riscrive l'intero
   workbook a ogni modifica, per garantire verificabilità e backup.
