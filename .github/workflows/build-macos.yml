@@ -30,8 +30,6 @@ jobs:
           - runner: macos-15-intel
             arch: x86_64
     env:
-      HOMEBREW_NO_AUTO_UPDATE: "1"
-      HOMEBREW_NO_INSTALL_CLEANUP: "1"
       PYTHON: python
 
     steps:
@@ -52,10 +50,15 @@ jobs:
           python --version
           brew --version
 
-      - name: Installa Tesseract 5 (Homebrew)
-        run: |
-          brew install tesseract
-          tesseract --version
+      - name: Installa Tesseract 5 (micromamba / conda-forge)
+        id: tesseract
+        uses: mamba-org/setup-micromamba@v3
+        with:
+          environment-name: tesseract
+          create-args: tesseract
+          init-shell: none
+          cache-downloads: true
+          cache-downloads-key: micromamba-tesseract-${{ matrix.arch }}
 
       - name: Installa le dipendenze Python di sviluppo
         run: |
@@ -64,6 +67,8 @@ jobs:
           python -m pip check
 
       - name: Prepara Tesseract e i modelli OCR per il bundle
+        env:
+          TESSERACT_BIN: ${{ steps.tesseract.outputs.environment-path }}/bin/tesseract
         run: bash scripts/prepare_tesseract_macos.sh
 
       - name: Esegui i test
@@ -79,6 +84,8 @@ jobs:
           echo "Versione progetto: $VERSION"
 
       - name: Costruisci .app e .dmg
+        env:
+          TESSERACT_BIN: ${{ steps.tesseract.outputs.environment-path }}/bin/tesseract
         run: bash scripts/build_macos.sh
 
       - name: Rinomina il DMG per architettura e calcola lo SHA-256

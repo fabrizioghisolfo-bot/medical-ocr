@@ -12,9 +12,14 @@ fi
 
 TESS_BIN="${TESSERACT_BIN:-$(command -v tesseract || true)}"
 if [[ -z "$TESS_BIN" || ! -x "$TESS_BIN" ]]; then
-  echo "ERRORE: Tesseract non trovato. Installa Tesseract 5 con: brew install tesseract" >&2
+  echo "ERRORE: Tesseract non trovato. Installa Tesseract 5 con Homebrew (brew install tesseract) oppure con micromamba/conda-forge e riprova." >&2
   exit 1
 fi
+
+TESS_BIN_DIR="$(cd "$(dirname "$TESS_BIN")" && pwd)"
+# Radice dell'ambiente che contiene Tesseract: /opt/homebrew per Homebrew,
+# $CONDA_PREFIX (o ambiente micromamba) per le installazioni conda-forge.
+ENV_PREFIX="$(cd "$TESS_BIN_DIR/.." && pwd)"
 
 DEST="$ROOT/vendor/tesseract"
 rm -rf "$DEST"
@@ -28,6 +33,10 @@ BREW_PREFIX="$(brew --prefix 2>/dev/null || echo /usr/local)"
 TESS_PREFIX="$(brew --prefix tesseract 2>/dev/null || true)"
 
 SHARE_DIRS=(
+  "$ENV_PREFIX/share/tessdata"
+  "$ENV_PREFIX/share/tesseract-ocr/5/tessdata"
+  "$ENV_PREFIX/share/tesseract-ocr/4.00/tessdata"
+  "${TESSDATA_PREFIX:-}"
   "${TESS_PREFIX:+$TESS_PREFIX/share/tessdata}"
   "$BREW_PREFIX/share/tessdata"
   "$BREW_PREFIX/share/tesseract-ocr/5/tessdata"
@@ -75,11 +84,12 @@ done
 
 find_dep_file() {
   local base="$1" dir candidate
-  for dir in "$DEST/lib" "$BREW_PREFIX/lib" "${TESS_PREFIX:+$TESS_PREFIX/lib}" /opt/homebrew/lib /usr/local/lib; do
+  for dir in "$DEST/lib" "$ENV_PREFIX/lib" "$BREW_PREFIX/lib" "${TESS_PREFIX:+$TESS_PREFIX/lib}" /opt/homebrew/lib /usr/local/lib; do
     [[ -n "$dir" && -f "$dir/$base" ]] && { echo "$dir/$base"; return 0; }
   done
-  # Fallback per librerie in keg-only non linkate (es. icu, pango).
-  candidate="$(find "$BREW_PREFIX/opt" -maxdepth 3 -type f -name "$base" 2>/dev/null | head -n 1 || true)"
+  # Fallback per librerie in keg-only non linkate (es. icu, pango) o in
+  # sottocartelle dell'ambiente conda.
+  candidate="$(find "$ENV_PREFIX" "$BREW_PREFIX/opt" -maxdepth 4 -type f -name "$base" 2>/dev/null | head -n 1 || true)"
   if [[ -n "$candidate" ]]; then
     echo "$candidate"
     return 0
@@ -126,8 +136,8 @@ for binary in "$DEST/tesseract" "$DEST"/lib/*.dylib; do
   codesign --force --sign - "$binary" >/dev/null 2>&1 || true
 done
 
-if otool -L "$DEST/tesseract" "$DEST"/lib/*.dylib 2>/dev/null | grep -E '(/opt/homebrew|/usr/local|@@HOMEBREW)' >/dev/null; then
-  echo "ERRORE: restano dipendenze assolute Homebrew. Verifica manualmente con otool -L." >&2
+if otool -L "$DEST/tesseract" "$DEST"/lib/*.dylib 2>/dev/null | grep -E '(/opt/homebrew|/usr/local|/Users/|/private/|@@HOMEBREW)' >/dev/null; then
+  echo "ERRORE: restano dipendenze assolute esterne al bundle. Verifica manualmente con otool -L." >&2
   exit 1
 fi
 
