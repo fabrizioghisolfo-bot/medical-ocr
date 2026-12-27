@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+pytest-of-*/
+build/
+dist/
+vendor/tesseract/
+*.egg-info/
+*.log
+import_result.json
+pip-install.log
+*.spec.bak
+sample_data/renders/
+sample_data/archivio_diag/
+packaging/installer/MedicalOCR_*_test.iss

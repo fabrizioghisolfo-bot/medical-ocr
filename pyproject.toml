@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medical-ocr"
+version = "1.0.0"
+description = "Applicazione desktop offline per trascrivere referti PDF e archiviarli in un unico Excel permanente."
+requires-python = ">=3.12,<3.16"
+dependencies = [
+    "PySide6-Essentials==6.12.1",
+    "PyMuPDF==1.28.2",
+    "openpyxl==3.1.5",
+    "opencv-python-headless==5.1.0.95",
+    "numpy==2.5.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.0.2",
+    "reportlab==4.4.10",
+    "Pillow==13.0.0",
+    "pyinstaller==6.22.3",
+]
+
+[project.gui-scripts]
+medical-ocr = "medical_ocr.app:main"
+
+[project.scripts]
+medical-ocr-cli = "medical_ocr.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["medical_ocr*"]
+
+[tool.setuptools.package-data]
+medical_ocr = ["resources/*.png", "resources/*.ico"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra"

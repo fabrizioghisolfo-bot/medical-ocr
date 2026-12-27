@@ -1,0 +1,448 @@
+{
+  "attesi": 18,
+  "estratti": 18,
+  "tp": 18,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "pagina_corretta": {
+    "correct": 18,
+    "total": 18,
+    "accuracy": 1.0
+  },
+  "accuratezza_campi": {
+    "esame": {
+      "correct": 18,
+      "total": 18,
+      "accuracy": 1.0
+    },
+    "valore": {
+      "correct": 18,
+      "total": 18,
+      "accuracy": 1.0
+    },
+    "unita": {
+      "correct": 18,
+      "total": 18,
+      "accuracy": 1.0
+    },
+    "intervallo": {
+      "correct": 18,
+      "total": 18,
+      "accuracy": 1.0
+    },
+    "data": {
+      "correct": 18,
+      "total": 18,
+      "accuracy": 1.0
+    }
+  },
+  "data_documento": {
+    "attesa": "2026-04-02",
+    "trovata": "2026-04-02",
+    "corretta": true
+  },
+  "dettagli": [
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 1,
+        "esame": "Emoglobina",
+        "valore": "14,2",
+        "unita": "g/dL",
+        "intervallo": "13,0 - 17,0",
+        "data": "2026-04-02"
+      },
+      "trovato": {
+        "pagina": 1,
+        "esame": "Emoglobina",
+        "valore": "14,2",
+        "unita": "g/dL",
+        "intervallo": "13,0 - 17,0",
+        "data": "2026-04-02",
+        "confidenza": null
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 1,
+        "esame": "Globuli rossi",
+        "valore": "4,85",
+        "unita": "10^6/µL",
+        "intervallo": "4,50 - 5,90",
+        "data": "2026-04-02"
+      },
+      "trovato": {
+        "pagina": 1,
+        "esame": "Globuli rossi",
+        "valore": "4,85",
+        "unita": "10^6/µL",
+        "intervallo": "4,50 - 5,90",
+        "data": "2026-04-02",
+        "confidenza": null
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 1,
+        "esame": "Globuli bianchi",
+        "valore": "6.200",
+        "unita": "/µL",
+        "intervallo": "4.000 - 10.000",
+        "data": "2026-04-02"
+      },
+      "trovato": {
+        "pagina": 1,
+        "esame": "Globuli bianchi",
+        "valore": "6.200",
+        "unita": "/µL",
+        "intervallo": "4.000 - 10.000",
+        "data": "2026-04-02",
+        "confidenza": null
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 1,
+        "esame": "Piastrine",
+        "valore": "245",
+        "unita": "10^3/µL",
+        "intervallo": "150 - 400",
+        "data": "2026-04-02"
+      },
+      "trovato": {
+        "pagina": 1,
+        "esame": "Piastrine",
+        "valore": "245",
+        "unita": "10^3/µL",
+        "intervallo": "150 - 400",
+        "data": "2026-04-02",
+        "confidenza": null
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 1,
+        "esame": "Ematocrito",
+        "valore": "42,5",
+        "unita": "%",
+        "intervallo": "40,0 - 52,0",
+        "data": "2026-04-02"
+      },
+      "trovato": {
+        "pagina": 1,
+        "esame": "Ematocrito",
+        "valore": "42,5",
+        "unita": "%",
+        "intervallo": "40,0 - 52,0",
+        "data": "2026-04-02",
+        "confidenza": null
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 1,
+        "esame": "MCV",
+        "valore": "88",
+        "unita": "fL",
+        "intervallo": "80 - 100",
+        "data": "2026-04-02"
+      },
+      "trovato": {
+        "pagina": 1,
+        "esame": "MCV",
+        "valore": "88",
+        "unita": "fL",
+        "intervallo": "80 - 100",
+        "data": "2026-04-02",
+        "confidenza": null
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 1,
+        "esame": "MCH",
+        "valore": "29,3",
+        "unita": "pg",
+        "intervallo": "27 - 33",
+        "data": "2026-04-02"
+      },
+      "trovato": {
+        "pagina": 1,
+        "esame": "MCH",
+        "valore": "29,3",
+        "unita": "pg",
+        "intervallo": "27 - 33",
+        "data": "2026-04-02",
+        "confidenza": null
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 1,
+        "esame": "Colesterolo HDL",
+        "valore": "52",
+        "unita": "mg/dL",
+        "intervallo": "> 40",
+        "data": "2026-04-02"
+      },
+      "trovato": {
+        "pagina": 1,
+        "esame": "Colesterolo HDL",
+        "valore": "52",
+        "unita": "mg/dL",
+        "intervallo": "> 40",
+        "data": "2026-04-02",
+        "confidenza": null
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 1,
+        "esame": "Colesterolo LDL",
+        "valore": "118",
+        "unita": "mg/dL",
+        "intervallo": "< 115",
+        "data": "2026-04-02"
+      },
+      "trovato": {
+        "pagina": 1,
+        "esame": "Colesterolo LDL",
+        "valore": "118",
+        "unita": "mg/dL",
+        "intervallo": "< 115",
+        "data": "2026-04-02",
+        "confidenza": null
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 1,
+        "esame": "Glicemia a digiuno",
+        "valore": "95",
+        "unita": "mg/dL",
+        "intervallo": "70 - 110",
+        "data": "2026-04-02"
+      },
+      "trovato": {
+        "pagina": 1,
+        "esame": "Glicemia a digiuno",
+        "valore": "95",
+        "unita": "mg/dL",
+        "intervallo": "70 - 110",
+        "data": "2026-04-02",
+        "confidenza": null
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 2,
+        "esame": "Colesterolo totale",
+        "valore": "190",
+        "unita": "mg/dL",
+        "intervallo": "< 200",
+        "data": "2026-04-02"
+      },
+      "trovato": {
+        "pagina": 2,
+        "esame": "Colesterolo totale",
+        "valore": "190",
+        "unita": "mg/dL",
+        "intervallo": "< 200",
+        "data": "2026-04-02",
+        "confidenza": null
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 2,
+        "esame": "Colesterolo HDL",
+        "valore": "55",
+        "unita": "mg/dL",
+        "intervallo": "> 40",
+        "data": "2026-04-02"
+      },
+      "trovato": {
+        "pagina": 2,
+        "esame": "Colesterolo HDL",
+        "valore": "55",
+        "unita": "mg/dL",
+        "intervallo": "> 40",
+        "data": "2026-04-02",
+        "confidenza": null
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 2,
+        "esame": "Colesterolo LDL",
+        "valore": "120",
+        "unita": "mg/dL",
+        "intervallo": "< 115",
+        "data": "2026-04-02"
+      },
+      "trovato": {
+        "pagina": 2,
+        "esame": "Colesterolo LDL",
+        "valore": "120",
+        "unita": "mg/dL",
+        "intervallo": "< 115",
+        "data": "2026-04-02",
+        "confidenza": null
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 2,
+        "esame": "Trigliceridi",
+        "valore": "110",
+        "unita": "mg/dL",
+        "intervallo": "< 150",
+        "data": "2026-04-02"
+      },
+      "trovato": {
+        "pagina": 2,
+        "esame": "Trigliceridi",
+        "valore": "110",
+        "unita": "mg/dL",
+        "intervallo": "< 150",
+        "data": "2026-04-02",
+        "confidenza": null
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 2,
+        "esame": "Glicemia a digiuno",
+        "valore": "92",
+        "unita": "mg/dL",
+        "intervallo": "70 - 110",
+        "data": "2026-04-02"
+      },
+      "trovato": {
+        "pagina": 2,
+        "esame": "Glicemia a digiuno",
+        "valore": "92",
+        "unita": "mg/dL",
+        "intervallo": "70 - 110",
+        "data": "2026-04-02",
+        "confidenza": null
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 2,
+        "esame": "Creatinina",
+        "valore": "0,95",
+        "unita": "mg/dL",
+        "intervallo": "0,70 - 1,20",
+        "data": "2026-04-02"
+      },
+      "trovato": {
+        "pagina": 2,
+        "esame": "Creatinina",
+        "valore": "0,95",
+        "unita": "mg/dL",
+        "intervallo": "0,70 - 1,20",
+        "data": "2026-04-02",
+        "confidenza": null
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 2,
+        "esame": "Acido urico",
+        "valore": "5,1",
+        "unita": "mg/dL",
+        "intervallo": "3,4 - 7,0",
+        "data": "2026-04-02"
+      },
+      "trovato": {
+        "pagina": 2,
+        "esame": "Acido urico",
+        "valore": "5,1",
+        "unita": "mg/dL",
+        "intervallo": "3,4 - 7,0",
+        "data": "2026-04-02",
+        "confidenza": null
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 2,
+        "esame": "TSH",
+        "valore": "2,45",
+        "unita": "µUI/mL",
+        "intervallo": "0,40 - 4,00",
+        "data": "2026-04-02"
+      },
+      "trovato": {
+        "pagina": 2,
+        "esame": "TSH",
+        "valore": "2,45",
+        "unita": "µUI/mL",
+        "intervallo": "0,40 - 4,00",
+        "data": "2026-04-02",
+        "confidenza": null
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    }
+  ],
+  "pdf": "C:\\Users\\utente\\Documents\\deepseek-harness\\default-workspace\\medical-ocr\\sample_data\\Referto_Digitale_Bianchi.pdf",
+  "ground_truth": "C:\\Users\\utente\\Documents\\deepseek-harness\\default-workspace\\medical-ocr\\sample_data\\ground_truth_digitale_bianchi.csv",
+  "motore": "Tesseract 5.4.0.20240606 + PyMuPDF 1.28.2 + OpenCV 5.1.0"
+}

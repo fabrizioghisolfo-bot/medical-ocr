@@ -1,0 +1,430 @@
+{
+  "attesi": 17,
+  "estratti": 17,
+  "tp": 17,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "pagina_corretta": {
+    "correct": 17,
+    "total": 17,
+    "accuracy": 1.0
+  },
+  "accuratezza_campi": {
+    "esame": {
+      "correct": 17,
+      "total": 17,
+      "accuracy": 1.0
+    },
+    "valore": {
+      "correct": 17,
+      "total": 17,
+      "accuracy": 1.0
+    },
+    "unita": {
+      "correct": 15,
+      "total": 17,
+      "accuracy": 0.8823529411764706
+    },
+    "intervallo": {
+      "correct": 17,
+      "total": 17,
+      "accuracy": 1.0
+    },
+    "data": {
+      "correct": 17,
+      "total": 17,
+      "accuracy": 1.0
+    }
+  },
+  "data_documento": {
+    "attesa": "2026-03-15",
+    "trovata": "2026-03-15",
+    "corretta": true
+  },
+  "dettagli": [
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 1,
+        "esame": "Emoglobina",
+        "valore": "14,2",
+        "unita": "g/dL",
+        "intervallo": "13,0 - 17,0",
+        "data": "2026-03-15"
+      },
+      "trovato": {
+        "pagina": 1,
+        "esame": "Emoglobina",
+        "valore": "14,2",
+        "unita": "g/dL",
+        "intervallo": "13,0 - 17,0",
+        "data": "2026-03-15",
+        "confidenza": 0.9317855716666666
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "difforme",
+      "atteso": {
+        "pagina": 1,
+        "esame": "Globuli rossi",
+        "valore": "4,85",
+        "unita": "10^6/µL",
+        "intervallo": "4,50 - 5,90",
+        "data": "2026-03-15"
+      },
+      "trovato": {
+        "pagina": 1,
+        "esame": "Globuli rossi",
+        "valore": "4,85",
+        "unita": "1076/uL",
+        "intervallo": "4,50 - 5,90",
+        "data": "2026-03-15",
+        "confidenza": 0.8388229028571429
+      },
+      "campi_difformi": [
+        "unita"
+      ],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 1,
+        "esame": "Globuli bianchi",
+        "valore": "6.200",
+        "unita": "/µL",
+        "intervallo": "4.000 - 10.000",
+        "data": "2026-03-15"
+      },
+      "trovato": {
+        "pagina": 1,
+        "esame": "Globuli bianchi",
+        "valore": "6.200",
+        "unita": "/uL",
+        "intervallo": "4.000 - 10.000",
+        "data": "2026-03-15",
+        "confidenza": 0.9260357328571429
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "difforme",
+      "atteso": {
+        "pagina": 1,
+        "esame": "Piastrine",
+        "valore": "245",
+        "unita": "10^3/µL",
+        "intervallo": "150 - 400",
+        "data": "2026-03-15"
+      },
+      "trovato": {
+        "pagina": 1,
+        "esame": "Piastrine",
+        "valore": "245",
+        "unita": "1073/uL",
+        "intervallo": "150 - 400",
+        "data": "2026-03-15",
+        "confidenza": 0.8521405799999999
+      },
+      "campi_difformi": [
+        "unita"
+      ],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 1,
+        "esame": "Ematocrito",
+        "valore": "42,5",
+        "unita": "%",
+        "intervallo": "40,0 - 52,0",
+        "data": "2026-03-15"
+      },
+      "trovato": {
+        "pagina": 1,
+        "esame": "Ematocrito",
+        "valore": "42,5",
+        "unita": "%",
+        "intervallo": "40,0 - 52,0",
+        "data": "2026-03-15",
+        "confidenza": 0.8461919033333333
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 1,
+        "esame": "MCV",
+        "valore": "88",
+        "unita": "fL",
+        "intervallo": "80 - 100",
+        "data": "2026-03-15"
+      },
+      "trovato": {
+        "pagina": 1,
+        "esame": "MCV",
+        "valore": "88",
+        "unita": "fL",
+        "intervallo": "80 - 100",
+        "data": "2026-03-15",
+        "confidenza": 0.8668231583333333
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 1,
+        "esame": "MCH",
+        "valore": "29,3",
+        "unita": "pg",
+        "intervallo": "27 - 33",
+        "data": "2026-03-15"
+      },
+      "trovato": {
+        "pagina": 1,
+        "esame": "MCH",
+        "valore": "29,3",
+        "unita": "pg",
+        "intervallo": "27 - 33",
+        "data": "2026-03-15",
+        "confidenza": 0.9079627216666667
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 1,
+        "esame": "Colesterolo HDL",
+        "valore": "52",
+        "unita": "mg/dL",
+        "intervallo": "> 40",
+        "data": "2026-03-15"
+      },
+      "trovato": {
+        "pagina": 1,
+        "esame": "Colesterolo HDL",
+        "valore": "52",
+        "unita": "mg/dL",
+        "intervallo": "> 40",
+        "data": "2026-03-15",
+        "confidenza": 0.80572974
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 1,
+        "esame": "Colesterolo LDL",
+        "valore": "118",
+        "unita": "mg/dL",
+        "intervallo": "< 115",
+        "data": "2026-03-15"
+      },
+      "trovato": {
+        "pagina": 1,
+        "esame": "Colesterolo LDL",
+        "valore": "118",
+        "unita": "mg/dL",
+        "intervallo": "<115",
+        "data": "2026-03-15",
+        "confidenza": 0.94026956
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 1,
+        "esame": "Glicemia a digiuno",
+        "valore": "95",
+        "unita": "mg/dL",
+        "intervallo": "70 - 110",
+        "data": "2026-03-15"
+      },
+      "trovato": {
+        "pagina": 1,
+        "esame": "Glicemia a digiuno",
+        "valore": "95",
+        "unita": "mg/dL",
+        "intervallo": "70-110",
+        "data": "2026-03-15",
+        "confidenza": 0.92857844
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 2,
+        "esame": "Colore",
+        "valore": "Giallo",
+        "unita": "",
+        "intervallo": "Giallo paglierino",
+        "data": "2026-03-15"
+      },
+      "trovato": {
+        "pagina": 2,
+        "esame": "Colore",
+        "valore": "Giallo",
+        "unita": "",
+        "intervallo": "Giallo paglierino",
+        "data": "2026-03-15",
+        "confidenza": 0.96303238
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 2,
+        "esame": "Aspetto",
+        "valore": "Limpido",
+        "unita": "",
+        "intervallo": "Limpido",
+        "data": "2026-03-15"
+      },
+      "trovato": {
+        "pagina": 2,
+        "esame": "Aspetto",
+        "valore": "Limpido",
+        "unita": "",
+        "intervallo": "Limpido",
+        "data": "2026-03-15",
+        "confidenza": 0.9293599433333334
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 2,
+        "esame": "pH",
+        "valore": "6,0",
+        "unita": "",
+        "intervallo": "5,0 - 8,0",
+        "data": "2026-03-15"
+      },
+      "trovato": {
+        "pagina": 2,
+        "esame": "pH",
+        "valore": "6,0",
+        "unita": "",
+        "intervallo": "5,0 - 8,0",
+        "data": "2026-03-15",
+        "confidenza": 0.94481076
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 2,
+        "esame": "Glucosio urine",
+        "valore": "Assente",
+        "unita": "",
+        "intervallo": "Assente",
+        "data": "2026-03-15"
+      },
+      "trovato": {
+        "pagina": 2,
+        "esame": "Glucosio urine",
+        "valore": "Assente",
+        "unita": "",
+        "intervallo": "Assente",
+        "data": "2026-03-15",
+        "confidenza": 0.96437521
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 2,
+        "esame": "Proteine urine",
+        "valore": "10",
+        "unita": "mg/dL",
+        "intervallo": "< 15",
+        "data": "2026-03-15"
+      },
+      "trovato": {
+        "pagina": 2,
+        "esame": "Proteine urine",
+        "valore": "10",
+        "unita": "mg/dL",
+        "intervallo": "<15",
+        "data": "2026-03-15",
+        "confidenza": 0.935397308
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 2,
+        "esame": "Nitriti",
+        "valore": "Negativo",
+        "unita": "",
+        "intervallo": "Negativo",
+        "data": "2026-03-15"
+      },
+      "trovato": {
+        "pagina": 2,
+        "esame": "Nitriti",
+        "valore": "Negativo",
+        "unita": "",
+        "intervallo": "Negativo",
+        "data": "2026-03-15",
+        "confidenza": 0.9442837000000001
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    },
+    {
+      "stato": "ok",
+      "atteso": {
+        "pagina": 2,
+        "esame": "Leucociti urine",
+        "valore": "5",
+        "unita": "/µL",
+        "intervallo": "0 - 10",
+        "data": "2026-03-15"
+      },
+      "trovato": {
+        "pagina": 2,
+        "esame": "Leucociti urine",
+        "valore": "5",
+        "unita": "/uL",
+        "intervallo": "0-10",
+        "data": "2026-03-15",
+        "confidenza": 0.891491136
+      },
+      "campi_difformi": [],
+      "pagina_corretta": true
+    }
+  ],
+  "pdf": "C:\\Users\\utente\\Documents\\deepseek-harness\\default-workspace\\medical-ocr\\sample_data\\Referto_Emocromo_Rossi_scansionato.pdf",
+  "ground_truth": "C:\\Users\\utente\\Documents\\deepseek-harness\\default-workspace\\medical-ocr\\sample_data\\ground_truth_emocromo_rossi.csv",
+  "motore": "Tesseract 5.4.0.20240606 + PyMuPDF 1.28.2 + OpenCV 5.1.0"
+}

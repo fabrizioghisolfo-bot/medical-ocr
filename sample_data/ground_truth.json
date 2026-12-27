@@ -1,0 +1,264 @@
+{
+  "documents": [
+    {
+      "key": "scansionato_rossi",
+      "filename": "Referto_Emocromo_Rossi_scansionato.pdf",
+      "patient": "Mario Rossi",
+      "scanned": true,
+      "exam_date": "15/03/2026",
+      "exam_date_iso": "2026-03-15",
+      "report_date": "16/03/2026",
+      "pages": [
+        {
+          "page": 1,
+          "title": "EMOCROMO",
+          "rule_mode": "grid",
+          "rows": [
+            [
+              "Emoglobina",
+              "14,2",
+              "g/dL",
+              "13,0 - 17,0"
+            ],
+            [
+              "Globuli rossi",
+              "4,85",
+              "10^6/µL",
+              "4,50 - 5,90"
+            ],
+            [
+              "Globuli bianchi",
+              "6.200",
+              "/µL",
+              "4.000 - 10.000"
+            ],
+            [
+              "Piastrine",
+              "245",
+              "10^3/µL",
+              "150 - 400"
+            ],
+            [
+              "Ematocrito",
+              "42,5",
+              "%",
+              "40,0 - 52,0"
+            ],
+            [
+              "MCV",
+              "88",
+              "fL",
+              "80 - 100"
+            ],
+            [
+              "MCH",
+              "29,3",
+              "pg",
+              "27 - 33"
+            ],
+            [
+              "Colesterolo HDL",
+              "52",
+              "mg/dL",
+              "> 40"
+            ],
+            [
+              "Colesterolo LDL",
+              "118",
+              "mg/dL",
+              "< 115"
+            ],
+            [
+              "Glicemia a digiuno",
+              "95",
+              "mg/dL",
+              "70 - 110"
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "title": "ESAME URINE",
+          "rule_mode": "horizontal",
+          "rows": [
+            [
+              "Colore",
+              "Giallo",
+              "",
+              "Giallo paglierino"
+            ],
+            [
+              "Aspetto",
+              "Limpido",
+              "",
+              "Limpido"
+            ],
+            [
+              "pH",
+              "6,0",
+              "",
+              "5,0 - 8,0"
+            ],
+            [
+              "Glucosio urine",
+              "Assente",
+              "",
+              "Assente"
+            ],
+            [
+              "Proteine urine",
+              "10",
+              "mg/dL",
+              "< 15"
+            ],
+            [
+              "Nitriti",
+              "Negativo",
+              "",
+              "Negativo"
+            ],
+            [
+              "Leucociti urine",
+              "5",
+              "/µL",
+              "0 - 10"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "digitale_bianchi",
+      "filename": "Referto_Digitale_Bianchi.pdf",
+      "patient": "Lucia Bianchi",
+      "scanned": false,
+      "exam_date": "02/04/2026",
+      "exam_date_iso": "2026-04-02",
+      "report_date": "03/04/2026",
+      "pages": [
+        {
+          "page": 1,
+          "title": "EMOCROMO",
+          "rule_mode": "grid",
+          "rows": [
+            [
+              "Emoglobina",
+              "14,2",
+              "g/dL",
+              "13,0 - 17,0"
+            ],
+            [
+              "Globuli rossi",
+              "4,85",
+              "10^6/µL",
+              "4,50 - 5,90"
+            ],
+            [
+              "Globuli bianchi",
+              "6.200",
+              "/µL",
+              "4.000 - 10.000"
+            ],
+            [
+              "Piastrine",
+              "245",
+              "10^3/µL",
+              "150 - 400"
+            ],
+            [
+              "Ematocrito",
+              "42,5",
+              "%",
+              "40,0 - 52,0"
+            ],
+            [
+              "MCV",
+              "88",
+              "fL",
+              "80 - 100"
+            ],
+            [
+              "MCH",
+              "29,3",
+              "pg",
+              "27 - 33"
+            ],
+            [
+              "Colesterolo HDL",
+              "52",
+              "mg/dL",
+              "> 40"
+            ],
+            [
+              "Colesterolo LDL",
+              "118",
+              "mg/dL",
+              "< 115"
+            ],
+            [
+              "Glicemia a digiuno",
+              "95",
+              "mg/dL",
+              "70 - 110"
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "title": "ASSETTO LIPIDICO E GLICEMICO",
+          "rule_mode": "grid",
+          "rows": [
+            [
+              "Colesterolo totale",
+              "190",
+              "mg/dL",
+              "< 200"
+            ],
+            [
+              "Colesterolo HDL",
+              "55",
+              "mg/dL",
+              "> 40"
+            ],
+            [
+              "Colesterolo LDL",
+              "120",
+              "mg/dL",
+              "< 115"
+            ],
+            [
+              "Trigliceridi",
+              "110",
+              "mg/dL",
+              "< 150"
+            ],
+            [
+              "Glicemia a digiuno",
+              "92",
+              "mg/dL",
+              "70 - 110"
+            ],
+            [
+              "Creatinina",
+              "0,95",
+              "mg/dL",
+              "0,70 - 1,20"
+            ],
+            [
+              "Acido urico",
+              "5,1",
+              "mg/dL",
+              "3,4 - 7,0"
+            ],
+            [
+              "TSH",
+              "2,45",
+              "µUI/mL",
+              "0,40 - 4,00"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
